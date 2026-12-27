@@ -369,12 +369,19 @@ class PaketInstrumenService
         return ['sukses' => $sukses, 'errors' => []];
     }
 
-    /** Aktifkan paket (ubah dari draft ke aktif). */
+    /** Aktifkan paket (ubah dari draft ke aktif) dan pastikan hanya 1 paket yang aktif per kerangka. */
     public static function aktifkan(PaketInstrumen $paket): void
     {
-        $paket->hash = $paket->hitungHash();
-        $paket->status = 'aktif';
-        $paket->save();
+        DB::transaction(function () use ($paket) {
+            PaketInstrumen::where('kerangka_id', $paket->kerangka_id)
+                ->where('id', '!=', $paket->id)
+                ->where('status', 'aktif')
+                ->update(['status' => 'draft']);
+
+            $paket->hash = $paket->hitungHash();
+            $paket->status = 'aktif';
+            $paket->save();
+        });
     }
 
     /**

@@ -22,6 +22,7 @@
  <b>Ketentuan Paket Instrumen Per Tahun:</b>
  <ul style="margin:6px 0 0;padding-left:20px;font-size:.85rem">
   <li>Paket instrumen dikelompokkan <b>per tahun</b> untuk menjaga riwayat penilaian tahun-tahun sebelumnya.</li>
+  <li><b>Hanya 1 Paket Aktif:</b> Setiap kerangka hanya dapat menggunakan <b>1 paket aktif</b> pada satu waktu. Mengaktifkan paket baru otomatis mengubah paket aktif sebelumnya menjadi Draft.</li>
   <li><b>Otomasi Perubahan:</b> Jika instrumen tahun baru <b>sama persis (tidak ada perubahan)</b> dengan tahun sebelumnya, sistem secara otomatis akan menggunakan paket tahun lama.</li>
   <li>Jika ada <b>perubahan</b> (penambahan indikator, perubahan bobot, atau import file Excel baru), maka sistem otomatis menggunakan paket tahun yang baru.</li>
  </ul>
