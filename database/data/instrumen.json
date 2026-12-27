@@ -1,0 +1,1227 @@
+[
+{
+"id": "E1",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Prinsip Satu Data Indonesia",
+"dw": 28.0,
+"a": "Standar Data Statistik",
+"aw": 25.0,
+"no": 1,
+"n": "Penerapan Standar Data Statistik (SDS)",
+"w": 100.0,
+"e": 0.07,
+"kr": [
+"Penerapan SDS belum dilakukan oleh seluruh Produsen Data",
+"Penerapan SDS telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penerapan SDS telah dilakukan berdasarkan kaidah yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penerapan SDS telah dilakukan reviu dan evaluasi secara berkala",
+"Penerapan SDS telah dilakukan pemutakhiran oleh Produsen Data bersama Walidata dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E2",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Prinsip Satu Data Indonesia",
+"dw": 28.0,
+"a": "Metadata Statistik",
+"aw": 25.0,
+"no": 2,
+"n": "Penerapan Metadata Statistik",
+"w": 100.0,
+"e": 0.07,
+"kr": [
+"Penerapan Metadata Statistik belum dilakukan oleh seluruh Produsen Data",
+"Penerapan Metadata Statistik telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penerapan Metadata Statistik telah dilakukan berdasarkan kaidah yang berlaku untuk seluruh Produsen Data",
+"Penerapan Metadata Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Penerapan Metadata Statistik telah dilakukan pemutakhiran oleh Produsen Data bersama Walidata dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E3",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Prinsip Satu Data Indonesia",
+"dw": 28.0,
+"a": "Interoperabilitas Data",
+"aw": 25.0,
+"no": 3,
+"n": "Penerapan Interoperabilitas Data",
+"w": 100.0,
+"e": 0.07,
+"kr": [
+"Penerapan Interoperabilitas Data belum dilakukan oleh seluruh Produsen Data",
+"Penerapan Interoperabilitas Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penerapan Interoperabilitas Data antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah telah dilakukan berdasarkan kaidah yang berlaku untuk seluruh Produsen Data",
+"Penerapan Interoperabilitas Data antar Instansi Pusat/Pemerintahan Daerah telah dilakukan reviu dan evaluasi secara berkala",
+"Penerapan Interoperabilitas Data telah dilakukan pemutakhiran oleh Walidata dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E4",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Prinsip Satu Data Indonesia",
+"dw": 28.0,
+"a": "Kode Referensi dan/atau Data Induk",
+"aw": 25.0,
+"no": 4,
+"n": "Penerapan Kode Referensi",
+"w": 100.0,
+"e": 0.07,
+"kr": [
+"Penerapan Kode Referensi belum dilakukan oleh seluruh Produsen Data",
+"Penerapan Kode Referensi telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penerapan Kode Referensi berdasarkan kaidah yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penerapan Kode Referensi telah dilakukan reviu dan evaluasi secara berkala",
+"Penerapan Kode Referensi telah dilakukan pemutakhiran berdasarkan kesepakatan Forum Satu Data Indonesia"
+]
+},
+{
+"id": "E5",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Relevansi",
+"aw": 21.0,
+"no": 5,
+"n": "Relevansi Data Terhadap Pengguna",
+"w": 60.0,
+"e": 0.03024,
+"kr": [
+"Relevansi Data terhadap Pengguna belum diidentifikasi oleh seluruh produsen data",
+"Relevansi Data terhadap Pengguna telah diidentifikasi oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Relevansi Data terhadap Pengguna telah diidentifikasi berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Relevansi Data terhadap Pengguna telah dilakukan reviu dan evaluasi secara berkala",
+"Relevansi Data terhadap Pengguna telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E6",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Relevansi",
+"aw": 21.0,
+"no": 6,
+"n": "Proses Identifikasi Kebutuhan Data",
+"w": 40.0,
+"e": 0.02016,
+"kr": [
+"Proses Identifikasi Kebutuhan Data belum dilakukan oleh seluruh Produsen Data",
+"Proses Identifikasi Kebutuhan Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Proses Identifikasi Kebutuhan Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Proses Identifikasi Kebutuhan Data telah dilakukan reviu dan evaluasi secara berkala",
+"Proses Identifikasi Kebutuhan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E7",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Akurasi",
+"aw": 16.0,
+"no": 7,
+"n": "Penilaian Akurasi Data",
+"w": 100.0,
+"e": 0.0384,
+"kr": [
+"Penilaian Akurasi Data belum dilakukan oleh seluruh Produsen Data",
+"Penilaian Akurasi Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penilaian Akurasi Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penilaian Akurasi Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penilaian Akurasi Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E8",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Aktualitas dan Ketepatan Waktu",
+"aw": 21.0,
+"no": 8,
+"n": "Penjaminan Aktualitas Data",
+"w": 50.0,
+"e": 0.0252,
+"kr": [
+"Penjaminan Aktualitas Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Aktualitas Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Aktualitas Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Aktualitas Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Aktualitas Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E9",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Aktualitas dan Ketepatan Waktu",
+"aw": 21.0,
+"no": 9,
+"n": "Pemantauan Ketepatan Waktu Diseminasi",
+"w": 50.0,
+"e": 0.0252,
+"kr": [
+"Pemantauan Ketepatan Waktu Diseminasi belum dilakukan oleh seluruh Produsen Data",
+"Pemantauan Ketepatan Waktu Diseminasi telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Pemantauan Ketepatan Waktu Diseminasi telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Pemantauan Ketepatan Waktu Diseminasi telah dilakukan reviu dan evaluasi secara berkala",
+"Pemantauan Ketepatan Waktu Diseminasi telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E10",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Aksesibilitas",
+"aw": 21.0,
+"no": 10,
+"n": "Ketersediaan Data untuk Pengguna Data",
+"w": 34.0,
+"e": 0.017136,
+"kr": [
+"Penjaminan Ketersediaan Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Ketersediaan Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Ketersediaan Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Ketersediaan Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Ketersediaan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E11",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Aksesibilitas",
+"aw": 21.0,
+"no": 11,
+"n": "Akses Media Penyebarluasan Data",
+"w": 33.0,
+"e": 0.016632,
+"kr": [
+"Penjaminan Akses Media Penyebarluasan Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Akses Media Penyebarluasan Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Akses Media Penyebarluasan Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Akses Media Penyebarluasan Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Akses Media Penyebarluasan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas Jawaban"
+]
+},
+{
+"id": "E12",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Aksesibilitas",
+"aw": 21.0,
+"no": 12,
+"n": "Penyediaan Format Data",
+"w": 33.0,
+"e": 0.016632,
+"kr": [
+"Penjaminan Penyediaan Format Data yang beragam belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Penyediaan Format Data yang beragam telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Penyediaan Format Data yang beragam telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Penyediaan Format Data yang beragam telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Penyediaan Format Data yang beragam telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E13",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Keterbandingan dan Konsistensi",
+"aw": 21.0,
+"no": 13,
+"n": "Keterbandingan Data",
+"w": 50.0,
+"e": 0.0252,
+"kr": [
+"Penjaminan Keterbandingan Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Keterbandingan Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Keterbandingan Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Keterbandingan Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Keterbandingan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E14",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kualitas Data",
+"dw": 24.0,
+"a": "Keterbandingan dan Konsistensi",
+"aw": 21.0,
+"no": 14,
+"n": "Konsistensi Statistik",
+"w": 50.0,
+"e": 0.0252,
+"kr": [
+"Penjaminan Konsistensi Statistik belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Konsistensi Statistik telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Konsistensi Statistik telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Konsistensi Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Konsistensi Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E15",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Perencanaan Data",
+"aw": 32.0,
+"no": 15,
+"n": "Pendefinisian Kebutuhan Statistik",
+"w": 34.0,
+"e": 0.020672,
+"kr": [
+"Pendefinisian Kebutuhan Statistik belum dilakukan oleh seluruh Produsen Data",
+"Pendefinisian Kebutuhan Statistik telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Pendefinisian Kebutuhan Statistik telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Pendefinisian Kebutuhan Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Pendefinisian Kebutuhan Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E16",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Perencanaan Data",
+"aw": 32.0,
+"no": 16,
+"n": "Desain Statistik",
+"w": 33.0,
+"e": 0.020064,
+"kr": [
+"Penerapan Desain Statistik belum dilakukan oleh seluruh Produsen Data",
+"Penerapan Desain Statistik telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penerapan Desain Statistik telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penerapan Desain Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Penerapan Desain Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E17",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Perencanaan Data",
+"aw": 32.0,
+"no": 17,
+"n": "Penyiapan Instrumen",
+"w": 33.0,
+"e": 0.020064,
+"kr": [
+"Penyiapan Instrumen belum dilakukan oleh seluruh Produsen Data",
+"Penyiapan Instrumen telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penyiapan Instrumen telah dilakukan berdasarkan prosedur baku yang telah ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penyiapan Instrumen telah dilakukan reviu dan evaluasi secara berkala",
+"Penyiapan Instrumen telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E18",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Pengumpulan Data",
+"aw": 26.0,
+"no": 18,
+"n": "Proses Pengumpulan Data/Akuisisi Data",
+"w": 100.0,
+"e": 0.0494,
+"kr": [
+"Pengumpulan Data/Akuisisi Data belum dilakukan oleh seluruh Produsen Data",
+"Pengumpulan Data/Akuisisi Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Pengumpulan Data/Akuisisi Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Pengumpulan Data/Akuisisi Data telah dilakukan reviu dan evaluasi secara berkala",
+"Pengumpulan Data/Akuisisi Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E19",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Pemeriksaan Data",
+"aw": 21.0,
+"no": 19,
+"n": "Pengolahan Data",
+"w": 50.0,
+"e": 0.01995,
+"kr": [
+"Pengolahan Data belum dilakukan oleh seluruh Produsen Data",
+"Pengolahan Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Pengolahan Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Pengolahan Data telah dilakukan reviu dan evaluasi secara berkala",
+"Pengolahan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E20",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Pemeriksaan Data",
+"aw": 21.0,
+"no": 20,
+"n": "Analisis Data",
+"w": 50.0,
+"e": 0.01995,
+"kr": [
+"Proses Analisis Data belum dilakukan oleh seluruh Produsen Data",
+"Proses Analisis Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Proses Analisis Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Proses Analisis Data telah dilakukan reviu dan evaluasi secara berkala",
+"Proses Analisis Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E21",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Proses Bisnis Statistik",
+"dw": 19.0,
+"a": "Penyebarluasan Data",
+"aw": 21.0,
+"no": 21,
+"n": "Diseminasi Data",
+"w": 100.0,
+"e": 0.0399,
+"kr": [
+"Proses Diseminasi Data belum dilakukan oleh Walidata",
+"Proses Diseminasi Data telah dilakukan oleh Walidata sesuai standar masing-masing Produsen Data",
+"Proses Diseminasi Data telah dilakukan oleh Walidata berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Proses Diseminasi Data telah dilakukan reviu dan evaluasi secara berkala",
+"Proses Diseminasi Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E22",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Profesionalitas",
+"aw": 35.0,
+"no": 22,
+"n": "Penjaminan Transparansi Informasi Statistik",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Penjaminan Transparansi Informasi Statistik bagi Pengguna Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Transparansi Informasi Statistik bagi Pengguna Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Transparansi Informasi Statistik bagi Pengguna Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Transparansi Informasi Statistik bagi Pengguna Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Transparansi Informasi Statistik bagi Pengguna Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E23",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Profesionalitas",
+"aw": 35.0,
+"no": 23,
+"n": "Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Netralitas dan Obyjektivitas terhadap Penggunaan Sumber Data dan Metodologi telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E24",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Profesionalitas",
+"aw": 35.0,
+"no": 24,
+"n": "Penjaminan Kualitas Data",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Penjaminan Kualitas Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Kualitas Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Kualitas Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Kualitas Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Kualitas Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E25",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Profesionalitas",
+"aw": 35.0,
+"no": 25,
+"n": "Penjaminan Konfidensialitas Data",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Penjaminan Konfidensialitas Data belum dilakukan oleh seluruh Produsen Data",
+"Penjaminan Konfidensialitas Data telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Penjaminan Konfidensialitas Data telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Penjaminan Konfidensialitas Data telah dilakukan reviu dan evaluasi secara berkala",
+"Penjaminan Konfidensialitas Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E26",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "SDM yang Memadai dan Kapabel",
+"aw": 30.0,
+"no": 26,
+"n": "Penerapan Kompetensi Sumber Daya Manusia Bidang Statistik",
+"w": 50.0,
+"e": 0.0255,
+"kr": [
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Statistik belum dilakukan oleh seluruh Produsen Data",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Statistik telah dilakukan oleh setiap Produsen Data sesuai dengan perencanaan",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Statistik telah dilakukan seluruhnya yaitu kompetensi di bidang proses bisnis penyelenggaraan Statistik Sektoral",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Statistik telah dilakukan peningkatan, penilaian, reviu, dan evaluasi secara berkala",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E27",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "SDM yang Memadai dan Kapabel",
+"aw": 30.0,
+"no": 27,
+"n": "Penerapan Kompetensi Sumber Daya Manusia Bidang Manajemen Data",
+"w": 50.0,
+"e": 0.0255,
+"kr": [
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Manajemen Data belum dilakukan oleh seluruh Produsen Data",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Manajemen Data telah dilakukan oleh setiap Produsen Data sesuai dengan perencanaan",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Manajemen Data telah dilakukan seluruhnya yaitu kompetensi di bidang proses bisnis penyelenggaraan Statistik Sektoral",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Manajemen Data telah dilakukan peningkatan, penilaian, reviu, dan evaluasi secara berkala",
+"Pemenuhan Kompetensi Sumber Daya Manusia Bidang Manajemen Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E28",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Pengorganisasian Statistik",
+"aw": 35.0,
+"no": 28,
+"n": "Kolaborasi Penyelenggaraan Kegiatan Statistik",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Kolaborasi antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah dalam penyelenggaraan kegiatan statistik belum dilaksanakan",
+"Kolaborasi antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah dalam penyelenggaraan kegiatan statistik telah dilaksanakan",
+"Kolaborasi antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah dalam penyelenggaraan kegiatan statistik telah dilaksanakan oleh tim yang dibentuk secara formal",
+"Kolaborasi antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah dalam penyelenggaraan kegiatan statistik telah dikoordinasikan oleh menteri/kepala lembaga/kepala daerah serta dilakukan reviu dan evaluasi secara berkala",
+"Kolaborasi antar unit kerja/perangkat daerah di Instansi Pusat/Pemerintahan Daerah dalam penyelenggaraan kegiatan statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E29",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Pengorganisasian Statistik",
+"aw": 35.0,
+"no": 29,
+"n": "Penyelenggaraan Forum Satu Data Indonesia",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Walidata/Walidata pendukung belum terlibat dalam Forum Satu Data Indonesia",
+"Walidata/Walidata pendukung telah terlibat dalam Forum Satu Data Indonesia sesuai dengan rencana aksi Forum Satu Data Indonesia",
+"Walidata/Walidata pendukung telah melaksanakan rencana aksi yang ditetapkan/disepakati dalam Forum Satu Data Indonesia",
+"Walidata/Walidata pendukung telah melaksanakan rencana aksi yang ditetapkan/disepakati dalam Forum Satu Data Indonesia dan berkolaborasi dengan Walidata lain atau Pembina Data Statistik",
+"Walidata/Walidata pendukung telah menindaklanjuti hasil reviu dan evaluasi"
+]
+},
+{
+"id": "E30",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Pengorganisasian Statistik",
+"aw": 35.0,
+"no": 30,
+"n": "Kolaborasi dengan Pembina Data Statistik",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Kolaborasi pembangunan/pengembangan data dengan Pembina Data Statistik belum dilakukan",
+"Kolaborasi pembangunan/pengembangan data dengan Pembina Data Statisik telah dilakukan secara informal",
+"Kolaborasi pembangunan/pengembangan data dengan Pembina Data Statistik telah dilakukan secara formal",
+"Kolaborasi pembangunan/pengembangan data dengan Pembina Data Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Kolaborasi pembangunan/pengembangan data dengan Pembina Data Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E31",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Kelembagaan",
+"dw": 17.0,
+"a": "Pengorganisasian Statistik",
+"aw": 35.0,
+"no": 31,
+"n": "Penyelenggaraan Pelaksanaan Tugas sebagai Walidata",
+"w": 25.0,
+"e": 0.014875,
+"kr": [
+"Walidata belum ditetapkan",
+"Tugas/program kerja Walidata belum dilakukan seluruhnya",
+"Tugas/program kerja Walidata telah dilakukan seluruhnya",
+"Tugas/program kerja Walidata telah dilakukan secara terpadu dengan seluruh Produsen Data yang dikoordinasikan dalam Forum SDI tingkat pusat/daerah, serta telah dilakukan reviu dan evaluasi secara berkala",
+"Tugas/program kerja Walidata telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E32",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Pemanfaatan Data Statistik",
+"aw": 34.0,
+"no": 32,
+"n": "Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan",
+"w": 34.0,
+"e": 0.013872,
+"kr": [
+"Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan belum dilakukan oleh seluruh Produsen Data",
+"Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh setiap Produsen Data sesuai ke.entingannya masing-masing",
+"Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh Produsen Data bersama Walidata sesuai kepentingan Instansi Pusat/Pemerintahan Daerah",
+"Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh Produsen Data bersama Walidata untuk kepentingan Instansi Pusat/ Pemerintahan Daerah/Nasional, telah dilakukan koordinasi/konsultasi dengan Pembina Data Statistik, serta telah dilakukan reviu dan evaluasi secara berkala",
+"Penggunaan Data Statistik Dasar untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E33",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Pemanfaatan Data Statistik",
+"aw": 34.0,
+"no": 33,
+"n": "Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan",
+"w": 33.0,
+"e": 0.013464,
+"kr": [
+"Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan belum dilakukan oleh seluruh Produsen Data",
+"Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh setiap Produsen Data sesuai kepentingannya masing-masing",
+"Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh Produsen Data bersama Walidata sesuai kepentingan Instansi Pusat/Pemerintahan Daerah",
+"Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, dan Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan oleh Produsen Data bersama Walidata untuk kepentingan Instansi Pusat/Pemerintahan Daerah/Nasional, telah dilakukan koordinasi/konsultasi/rekomendasi dari Pembina Data Statistik, serta telah dilakukan reviu dan evaluasi secara berkala",
+"Penggunaan Data Statistik Sektoral untuk Perencanaan, Monitoring, Evaluasi, dan/atau Penyusunan Kebijakan telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E34",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Pemanfaatan Data Statistik",
+"aw": 34.0,
+"no": 34,
+"n": "Sosialisasi dan Literasi Data Statistik",
+"w": 33.0,
+"e": 0.013464,
+"kr": [
+"Sosialisasi Data Statistik kepada publik belum dilakukan oleh seluruh Produsen Data",
+"Sosialisasi Data Statistik kepada publik telah dilakukan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Sosialisasi Data Statistik kepada publik yang telah dilakukan berdasarkan prosedur baku yang ditetapkan dan berlaku untuk seluruh Produsen Data",
+"Sosialisasi Data Statistik kepada publik telah dilakukan reviu dan evaluasi secara berkala",
+"Sosialisasi Data Statistik kepada publik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E35",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Pengelolaan Kegiatan Statistik",
+"aw": 33.0,
+"no": 35,
+"n": "Pelaksanaan Rekomendasi Kegiatan Statistik",
+"w": 100.0,
+"e": 0.0396,
+"kr": [
+"Pemberitahuan rancangan kegiatan statistik ke BPS belum dilaksanakan oleh seluruh Produsen Data",
+"Pemberitahuan rancangan kegiatan statistik ke BPS telah dilaksanakan oleh setiap Produsen Data sesuai standarnya masing-masing",
+"Pemberitahuan rancangan kegiatan statistik ke BPS telah dilaksanakan berdasarkan prosedur baku yang ditetapkan, berlaku untuk seluruh Produsen Data, telah dikoordinasikan oleh Walidata, serta telah menerima rekomendasi dari BPS",
+"Pelaksanaan Rekomendasi Kegiatan Statistik telah dilakukan reviu dan evaluasi secara berkala",
+"Pelaksanaan Rekomendasi Kegiatan Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E36",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Penguatan SSN Berkelanjutan",
+"aw": 33.0,
+"no": 36,
+"n": "Perencanaan Pembangunan Statistik",
+"w": 34.0,
+"e": 0.013464,
+"kr": [
+"Perencanaan Pembangunan Statistik di Instansi Pusat/Pemerintahan Daerah belum disusun",
+"Perencanaan Pembangunan Statistik di Instansi Pusat/Pemerintahan Daerah telah disusun dan ditetapkan",
+"Perencanaan Pembangunan Statistik di Instansi Pusat/Pemerintahan Daerah telah dilaksanakan",
+"Perencanaan Pembangunan Statistik di Instansi Pusat/Pemerintahan Daerah telah dilakukan reviu serta evaluasi bersama Pembina Data Statistik",
+"Perencanaan Pembangunan Statistik di Instansi Pusat/Pemerintahan Daerah telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E37",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Penguatan SSN Berkelanjutan",
+"aw": 33.0,
+"no": 37,
+"n": "Penyebarluasan Data",
+"w": 33.0,
+"e": 0.013068,
+"kr": [
+"Penyebarluasan Data belum dilakukan oleh seluruh Produsen Data",
+"Penyebarluasan Data dilakukan oleh setiap Produsen Data untuk kepentingan masing-masing",
+"Penyebarluasan Data telah dilakukan oleh Walidata untuk kepentingan Instansi Pusat/Pemerintahan Daerah",
+"Penyebarluasan Data telah dilakukan oleh Walidata melalui pusat rujukan informasi statistik, portal Satu Data Indonesia, Jaringan Informasi Geospasial Nasional dan/atau Sistem Big Data Pemerintah serta dilakukan reviu dan evaluasi secara berkala",
+"Penyebarluasan Data telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "E38",
+"fw": "EPSS",
+"k": "level",
+"d": "Domain Statistik Nasional",
+"dw": 12.0,
+"a": "Penguatan SSN Berkelanjutan",
+"aw": 33.0,
+"no": 38,
+"n": "Pemanfaatan Big Data",
+"w": 33.0,
+"e": 0.013068,
+"kr": [
+"Pemanfaatan Big Data dalam kegiatan Statistik belum dilakukan oleh seluruh Produsen Data",
+"Pemanfaatan Big Data dalam kegiatan Statistik telah dilakukan oleh setiap Produsen Data atau Walidata dalam bentuk kajian dan eksperimen",
+"Pemanfaatan Big Data dalam kegiatan Statistik telah dilakukan oleh Produsen Data atau Walidata untuk menghasilkan data statistik pendukung",
+"Pemanfaatan Big Data dalam kegiatan Statistik telah dilakukan reviu dan evaluasi secara berkala bersama Pembina Data Statistik",
+"Pemanfaatan Big Data dalam kegiatan Statistik telah dilakukan pemutakhiran dalam rangka peningkatan kualitas"
+]
+},
+{
+"id": "S1",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kebijakan",
+"aw": 8.0,
+"no": 1,
+"n": "Ketersediaan regulasi Satu Data Indonesia",
+"w": 4.0,
+"e": 4.0,
+"kr": [
+{
+"t": "Peraturan sudah disusun konsep/rancangannya",
+"b": "Draft Peraturan",
+"g": ""
+},
+{
+"t": "Peraturan sudah disusun konsep/rancangannya secara lengkap",
+"b": "Draft Peraturan",
+"g": ""
+},
+{
+"t": "Konsep/rancangan peraturan telah dibahas dalam rapat",
+"b": "Notulensi, Dokumentasi Draft Peraturan",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat ketentuan umum",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat maksud, tujuan, dan ruang lingkup",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat penyelenggara SDI",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat penyelenggaraan SDI",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat portal data instansi",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat hak akses",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat partisipasi",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat pendanaan",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat ketentuan peralihan",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+},
+{
+"t": "Peraturan sudah ditetapkan, memuat ketentuan penutup",
+"b": "Dokumen Peraturan/ Link Regulasi",
+"g": ""
+}
+]
+},
+{
+"id": "S2",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kebijakan",
+"aw": 8.0,
+"no": 2,
+"n": "Penunjukan Penyelenggara Satu Data Indonesia tingkat K/L/D",
+"w": 4.0,
+"e": 4.0,
+"kr": [
+{
+"t": "SK Penyelenggara SDI telah disusun konsep/rancangannya",
+"b": "Draft SK",
+"g": "Pusat"
+},
+{
+"t": "Forum internal/rapat terkait SK Penyelenggara SDI di Instansi telah dilaksanakan",
+"b": "Draft SK, Notulensi dan Dokumentasi",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum I : Penetapan Walidata",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum II: Tugas Walidata",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum III: Menetapkan Produsen Data",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum IV : Tugas Produsen Data",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum V : Penetapan Koordinator Forum Data K/L",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VI: Tugas Koordinator Forum Data K/L",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VII: Ketentuan Pembantuan",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VIII: Penyelenggaraan SDI",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum IX: Pendanaan",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum X: Masa Berlaku SK",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK sudah ditetapkan, memuat Lampiran Susunan SK",
+"b": "Dokumen SK",
+"g": "Pusat"
+},
+{
+"t": "SK Penyelenggara SDI telah disusun konsep/rancangannya",
+"b": "Draft SK",
+"g": "Daerah"
+},
+{
+"t": "Forum internal/rapat terkait SK Penyelenggara SDI di Instansi telah dilaksanakan",
+"b": "Draft SK, Notulensi dan Dokumentasi",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum I: Penetapan Penyelenggara SDI tingkat Pemerintah Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum II : Penetapan Pembina Satu Data Pemerintahan Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum III : Tugas Pembina Satu Data Pemerintahan Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum IV: Penetapan Koordinator Satu Data Pemerintahan Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum V : Tugas Koordinator Satu Data Pemerintahan Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VI : Penetapan Pembina Data tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VII : Penetapan Koordinator Forum Satu Data Indonesia tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum VIII : Tugas Koordinator Forum Satu Data Indonesia tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum IX : Ketentuan Pembantuan Koordinator Forum Satu Data Indonesia tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum X : Penetapan Sekretariat Satu Data Indonesia Tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XI : Tugas Sekretariat Satu Data Indonesia Tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XII : Penetapan Walidata tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XIII: Tugas Walidata tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XIV : Ketentuan Pembantuan Walidata tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XV : Penetapan Walidata Pendukung",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XVI : Tugas Walidata Pendukung",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XVII : Menetapkan Produsen Data tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XVIII : Tugas Produsen Data tingkat Daerah",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XIX: Pendanaan",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Diktum XX: Masa Berlaku SK",
+"b": "Dokumen SK",
+"g": "Daerah"
+},
+{
+"t": "SK sudah ditetapkan, memuat Lampiran Susunan SK",
+"b": "Dokumen SK",
+"g": "Daerah"
+}
+]
+},
+{
+"id": "S3",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kelembagaan",
+"aw": 12.0,
+"no": 3,
+"n": "Penyelenggaraan Forum Satu Data Indonesia",
+"w": 2.0,
+"e": 2.0,
+"kr": [
+{
+"t": "Forum Satu Data Indonesia sudah memiliki konsep atau rencana",
+"b": "Surat Undangan Forum SDI",
+"g": ""
+},
+{
+"t": "Forum Satu Data Indonesia sudah dilaksanakan",
+"b": "Notulensi Forum",
+"g": ""
+},
+{
+"t": "Forum Satu Data Indonesia sudah sesuai dan menghasilkan kesepakatan Daftar Data",
+"b": "Notulensi dan Berita Acara Kesepakatan",
+"g": ""
+},
+{
+"t": "Forum Satu Data Indonesia sudah sesuai dan menghasilkan kesepakatan Manajemen Hak Akses",
+"b": "Notulensi dan Berita Acara Kesepakatan",
+"g": ""
+},
+{
+"t": "Forum Satu Data Indonesia sudah sesuai dan menghasilkan kesepakatan Renaksi SDI",
+"b": "Notulensi dan Berita Acara Kesepakatan",
+"g": ""
+},
+{
+"t": "Forum Satu Data Indonesia sudah sesuai dan menghasilkan kesepakatan Redundansi Data",
+"b": "Notulensi dan Berita Acara Kesepakatan",
+"g": ""
+}
+]
+},
+{
+"id": "S4",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kelembagaan",
+"aw": 12.0,
+"no": 4,
+"n": "Ketersediaan SOP dari turunan pedoman penyelenggaraan Satu Data Indonesia tingkat Pusat",
+"w": 3.0,
+"e": 3.0,
+"kr": [
+{
+"t": "SOP turunan sudah memliki konsep/rancangan",
+"b": "Draft Dokumen SOP",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Perencanaan Data sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Perencanaan Data",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Pengumpulan Data sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Pengumpulan Data",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Pemeriksaan Data sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Pemeriksaan Data",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Penyebarluasan Data sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Penyebarluasan Data",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Pengusulan Data Prioritas dan / atau Daftar Data sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Pengusulan Data Prioritas dan / atau Daftar Data",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP Penyelenggaraan Forum SDI sesuai dengan Kepmen Bappenas No.68 Tahun 2024",
+"b": "Dokumen SOP",
+"g": ""
+},
+{
+"t": "Sudah memiliki SOP yang memuat Pengusulan Kode Referensi atau Data Induk sesuai dengan Perpres 39/2019",
+"b": "Dokumen SOP Pengusulan KRDI",
+"g": "Pusat"
+}
+]
+},
+{
+"id": "S5",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kelembagaan",
+"aw": 12.0,
+"no": 5,
+"n": "Penyusunan Rencana Aksi Satu Data Indonesia",
+"w": 3.0,
+"e": 3.0,
+"kr": [
+{
+"t": "Instansi sudah dalam tahap identifikasi pemetaan program terhadap Rencana Aksi Satu Data Indonesia yang sudah ditetapkan",
+"b": "Draft dokumen identifikasi pemetaan program",
+"g": ""
+},
+{
+"t": "Instansi sudah mengadakan pembahasan Rencana Aksi Satu Data melalui Forum SDI Instansi",
+"b": "Notulensi Forum SDI",
+"g": ""
+},
+{
+"t": "Rencana Aksi Satu Data Indonesia sudah ditetapkan dalam SK Menteri/ Kepala Badan",
+"b": "Dokumen Renaksi dan SK",
+"g": "Pusat"
+},
+{
+"t": "Rencana Aksi Satu Data Instansi sudah ditetapkan dalam Surat Keputusan Kepala Daerah dan sudah dikoordinasikan dengan Kementerian Dalam Negeri",
+"b": "Dokumen Renaksi dan SK",
+"g": "Daerah"
+},
+{
+"t": "Rencana Aksi Instansi sudah memuat sebagian program rencana aksi SDI Pusat",
+"b": "Dokumen Renaksi",
+"g": ""
+},
+{
+"t": "Rencana Aksi Instansi sudah memuat seluruh program rencana aksi SDI Pusat",
+"b": "Dokumen Renaksi",
+"g": ""
+}
+]
+},
+{
+"id": "S6",
+"fw": "SDI",
+"k": "check",
+"d": "Kebijakan dan Kelembagaan",
+"dw": 20.0,
+"a": "Kelembagaan",
+"aw": 12.0,
+"no": 6,
+"n": "Ketersediaan SDM Penyelenggara Satu Data Indonesia Data Indonesia",
+"w": 4.0,
+"e": 4.0,
+"kr": [
+{
+"t": "Instansi telah melaksanakan pemetaan kebutuhan SDM statistik di para Penyelenggara SDI",
+"b": "Dokumen pemetaan kebutuhan SDM Statistik",
+"g": ""
+},
+{
+"t": "Instansi telah melaksanakan pemetaan kebutuhan SDM spasial di para Penyelenggara SDI",
+"b": "Dokumen pemetaan kebutuhan SDM Spasial",
+"g": ""
+},
+{
+"t": "Instansi sudah mempunyai SDM statistik di para Penyelenggara SDI",
+"b": "SK ASN dan Surat Tugas",
+"g": ""
+},
+{
+"t": "Instansi sudah mempunyai SDM spasial di para Penyelenggara SDI",
+"b": "SK ASN dan Surat Tugas",
+"g": ""
+},
+{
+"t": "Telah dilaksanakan penguatan kapasitas SDM statistik di para Penyelenggara SDI",
+"b": "Notulensi dan Dokumentasi Kegiatan Penguatan Kapasitas SDM Statistik",
+"g": ""
+},
+{
+"t": "Telah dilaksanakan penguatan kapasitas SDM spasial di para Penyelenggara SDI",
+"b": "Notulensi dan Dokumentasi Kegiatan Penguatan Kapasitas SDM Spasial",
+"g": ""
+}
+]
+}
+]
