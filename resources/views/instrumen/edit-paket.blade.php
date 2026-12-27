@@ -38,9 +38,6 @@
  </div>
 </div>
 
-{{-- LIVE FEEDBACK TANPA REFRESH --}}
-<div id="live-feedback" role="alert" aria-live="polite" hidden style="position:sticky;top:12px;z-index:40;margin-bottom:16px;padding:12px 16px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.08)"></div>
-
 {{-- STATUS KELAYAKAN BOBOT INSTRUMEN --}}
 <div id="status-kelayakan-card" class="card" style="margin-bottom:16px;border-left:5px solid {{ $statusSyarat['memenuhi_syarat'] ? '#0f6b66' : 'var(--bad)' }}">
  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
@@ -74,7 +71,7 @@
   </div>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button type="button" class="btn p s" onclick="simpanSemuaPerubahan(this)" style="background:var(--pri)">
+   <button type="button" class="btn p s" onclick="simpanSemuaPerubahan(this, 'batch-feedback-top')" style="background:var(--pri)">
     💾 Simpan Semua Perubahan
    </button>
    <form method="POST" action="{{ route('instrumen.paket.rumus-bobot', [$kerangka, $paket]) }}" onsubmit="return confirm('Terapkan rumus bobot otomatis?\n\n100% akan dibagi rata ke domain, aspek, indikator, dan seluruh kriteria secara adil sehingga seluruh kriteria memiliki bobot.')">
@@ -85,6 +82,7 @@
    </form>
   </div>
  </div>
+ <div id="batch-feedback-top" class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-top:10px;padding:10px 14px;border-radius:8px;font-size:.85rem"></div>
 </div>
 
 {{-- Status Asesmen & Toggle --}}
@@ -197,6 +195,7 @@
     <button class="btn p s" type="submit">Simpan Domain</button>
     <button class="btn o s" type="button" onclick="document.getElementById('form-domain-{{ $d->id }}').hidden=true">Batal</button>
    </form>
+   <div class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-top:8px;padding:8px 12px;border-radius:6px;font-size:.85rem"></div>
   </div>
 
   {{-- DAFTAR ASPEK DALAM DOMAIN --}}
@@ -242,6 +241,7 @@
       <button class="btn p s" type="submit">Simpan Aspek</button>
       <button class="btn o s" type="button" onclick="document.getElementById('form-aspek-{{ $a->id }}').hidden=true">Batal</button>
      </form>
+     <div class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-top:8px;padding:8px 12px;border-radius:6px;font-size:.85rem"></div>
     </div>
 
     {{-- DAFTAR INDIKATOR DALAM ASPEK --}}
@@ -287,6 +287,7 @@
         </div>
         <button class="btn s" type="submit">Simpan Indikator</button>
        </form>
+       <div class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-bottom:10px;padding:8px 12px;border-radius:6px;font-size:.85rem"></div>
 
        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <form method="POST" action="{{ route('instrumen.indikator.destroy', $i) }}" onsubmit="return confirm('Hapus Indikator {{ $i->kode }}?')">
@@ -368,6 +369,7 @@
             @endunless
            </div>
           </form>
+          <div class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-top:8px;padding:8px 12px;border-radius:6px;font-size:.85rem"></div>
 
           @unless ($level)
            <form id="del-kr-{{ $k->id }}" method="POST" action="{{ route('instrumen.kriteria.destroy', $k) }}" onsubmit="return confirm('Hapus kriteria ini?')">
@@ -471,6 +473,19 @@
  </div>
 @endforelse
 
+{{-- Bar Simpan Semua Perubahan di Bawah --}}
+@if ($paket->domains->isNotEmpty())
+ <div class="card" style="margin-bottom:16px;background:#f8fafa">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+   <span class="muted" style="font-size:.85rem">Sudah selesai mengubah beberapa instrumen? Simpan semua sekaligus tanpa refresh:</span>
+   <button type="button" class="btn p" onclick="simpanSemuaPerubahan(this, 'batch-feedback-bottom')" style="background:var(--pri)">
+    💾 Simpan Semua Perubahan
+   </button>
+  </div>
+  <div id="batch-feedback-bottom" class="inline-feedback" role="alert" aria-live="polite" hidden style="margin-top:10px;padding:10px 14px;border-radius:8px;font-size:.85rem"></div>
+ </div>
+@endif
+
 {{-- Form Tambah Domain Baru di Paket Ini --}}
 <div class="card" style="border-top:3px solid var(--soft-t)">
  <h2>+ Tambah Domain Baru pada Paket {{ $paket->nama }}</h2>
@@ -507,8 +522,7 @@ function toggleAllDetails(open) {
   });
 }
 
-function tampilkanPesan(ok, pesan, errors = []) {
-  const box = document.getElementById('live-feedback');
+function tampilkanPesanDi(box, ok, pesan, errors = []) {
   if (!box) return;
 
   box.hidden = false;
@@ -526,7 +540,6 @@ function tampilkanPesan(ok, pesan, errors = []) {
   }
   html += ' <button type="button" onclick="this.parentElement.hidden=true" style="float:right;background:none;border:none;cursor:pointer;font-weight:700;color:inherit">✕</button>';
   box.innerHTML = html;
-  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function escapeHtml(str) {
@@ -552,11 +565,14 @@ function perbaruiStatusKelayakan(statusSyarat) {
   }
 }
 
-// Intercept form ubah satuan agar error langsung muncul tanpa refresh
+// Intercept form ubah satuan agar error langsung muncul di bawah form tanpa refresh / scroll ke atas
 document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
+    const feedbackBox = form.nextElementSibling && form.nextElementSibling.classList.contains('inline-feedback')
+      ? form.nextElementSibling
+      : null;
     const oldText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
 
@@ -574,14 +590,14 @@ document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
 
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        tampilkanPesan(true, data.message || 'Perubahan disimpan.');
+        tampilkanPesanDi(feedbackBox, true, data.message || 'Perubahan disimpan.');
         perbaruiStatusKelayakan(data.statusSyarat);
       } else {
         const errs = data.errors ? (Array.isArray(data.errors) ? data.errors : Object.values(data.errors).flat()) : [];
-        tampilkanPesan(false, data.message || 'Terjadi kesalahan validasi.', errs);
+        tampilkanPesanDi(feedbackBox, false, data.message || 'Terjadi kesalahan validasi.', errs);
       }
     } catch (err) {
-      tampilkanPesan(false, 'Gagal menghubungi server: ' + err.message);
+      tampilkanPesanDi(feedbackBox, false, 'Gagal menghubungi server: ' + err.message);
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = oldText; }
     }
@@ -589,7 +605,8 @@ document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
 });
 
 // Simpan semua perubahan sekaligus (Domain, Aspek, Indikator, Kriteria)
-async function simpanSemuaPerubahan(btn) {
+async function simpanSemuaPerubahan(btn, feedbackId = 'batch-feedback-top') {
+  const feedbackBox = document.getElementById(feedbackId);
   const payload = { domains: {}, aspeks: {}, indikators: {}, kriterias: {} };
 
   document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
@@ -627,15 +644,15 @@ async function simpanSemuaPerubahan(btn) {
 
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
-      tampilkanPesan(true, data.message || 'Semua perubahan disetujui dan disimpan.');
+      tampilkanPesanDi(feedbackBox, true, data.message || 'Semua perubahan disetujui dan disimpan.');
       perbaruiStatusKelayakan(data.statusSyarat);
     } else {
       const errs = data.errors ? (Array.isArray(data.errors) ? data.errors : Object.values(data.errors).flat()) : [];
-      tampilkanPesan(false, data.message || 'Perubahan ditolak karena belum memenuhi syarat.', errs);
+      tampilkanPesanDi(feedbackBox, false, data.message || 'Perubahan ditolak karena belum memenuhi syarat.', errs);
       perbaruiStatusKelayakan(data.statusSyarat);
     }
   } catch (err) {
-    tampilkanPesan(false, 'Gagal menghubungi server: ' + err.message);
+    tampilkanPesanDi(feedbackBox, false, 'Gagal menghubungi server: ' + err.message);
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = oldText; }
   }
