@@ -121,6 +121,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/instrumen/{kerangka:kode}/paket', [\App\Http\Controllers\PaketInstrumenController::class, 'store'])->name('instrumen.paket.store');
         Route::get('/instrumen/{kerangka:kode}/paket/{paket}', [\App\Http\Controllers\PaketInstrumenController::class, 'edit'])->name('instrumen.paket.edit');
         Route::get('/instrumen/{kerangka:kode}/paket/{paket}/kelola', [\App\Http\Controllers\InstrumenController::class, 'kelolaHierarki'])->name('instrumen.kelola');
+        Route::patch('/instrumen/{kerangka:kode}/paket/{paket}/batch', [\App\Http\Controllers\InstrumenController::class, 'batchUpdate'])->name('instrumen.paket.batch');
         Route::post('/instrumen/{kerangka:kode}/paket/{paket}/rumus-bobot', [\App\Http\Controllers\InstrumenController::class, 'terapkanRumusBobot'])->name('instrumen.paket.rumus-bobot');
         Route::post('/instrumen/{kerangka:kode}/paket/{paket}/periksa-bobot', [\App\Http\Controllers\InstrumenController::class, 'periksaBobot'])->name('instrumen.paket.periksa-bobot');
         Route::patch('/instrumen/{kerangka:kode}/paket/{paket}/aktifkan', [\App\Http\Controllers\PaketInstrumenController::class, 'aktifkan'])->name('instrumen.paket.aktifkan');

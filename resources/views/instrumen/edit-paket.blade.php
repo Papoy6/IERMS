@@ -38,8 +38,11 @@
  </div>
 </div>
 
+{{-- LIVE FEEDBACK TANPA REFRESH --}}
+<div id="live-feedback" role="alert" aria-live="polite" hidden style="position:sticky;top:12px;z-index:40;margin-bottom:16px;padding:12px 16px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.08)"></div>
+
 {{-- STATUS KELAYAKAN BOBOT INSTRUMEN --}}
-<div class="card" style="margin-bottom:16px;border-left:5px solid {{ $statusSyarat['memenuhi_syarat'] ? '#0f6b66' : 'var(--bad)' }}">
+<div id="status-kelayakan-card" class="card" style="margin-bottom:16px;border-left:5px solid {{ $statusSyarat['memenuhi_syarat'] ? '#0f6b66' : 'var(--bad)' }}">
  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
   <div style="flex:1">
    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -70,7 +73,10 @@
    </small>
   </div>
 
-  <div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button type="button" class="btn p s" onclick="simpanSemuaPerubahan(this)" style="background:var(--pri)">
+    💾 Simpan Semua Perubahan
+   </button>
    <form method="POST" action="{{ route('instrumen.paket.rumus-bobot', [$kerangka, $paket]) }}" onsubmit="return confirm('Terapkan rumus bobot otomatis?\n\n100% akan dibagi rata ke domain, aspek, indikator, dan seluruh kriteria secara adil sehingga seluruh kriteria memiliki bobot.')">
     @csrf
     <button class="btn p s" type="submit" style="background:#0f6b66">
@@ -174,7 +180,7 @@
   {{-- Form Edit Domain --}}
   <div id="form-domain-{{ $d->id }}" hidden style="background:#f8fafa;padding:12px;border-radius:8px;margin-bottom:14px;border:1px dashed var(--line)">
    <h4 style="margin:0 0 8px">Ubah Domain {{ $d->kode }}</h4>
-   <form method="POST" action="{{ route('instrumen.domain.update', $d) }}" class="fm">
+   <form method="POST" action="{{ route('instrumen.domain.update', $d) }}" class="fm ajax-instrumen-form" data-entity="domain" data-id="{{ $d->id }}">
     @csrf @method('PATCH')
     <div style="width:90px">
      <label for="dk{{ $d->id }}">Kode</label>
@@ -219,7 +225,7 @@
 
     {{-- Form Edit Aspek --}}
     <div id="form-aspek-{{ $a->id }}" hidden style="background:#fff;padding:10px;border-radius:8px;margin-bottom:12px;border:1px dashed var(--line)">
-     <form method="POST" action="{{ route('instrumen.aspek.update', $a) }}" class="fm">
+     <form method="POST" action="{{ route('instrumen.aspek.update', $a) }}" class="fm ajax-instrumen-form" data-entity="aspek" data-id="{{ $a->id }}">
       @csrf @method('PATCH')
       <div style="width:100px">
        <label for="ak{{ $a->id }}">Kode</label>
@@ -264,7 +270,7 @@
 
       <div class="bd" style="padding:14px;border-top:1px solid var(--line);background:#fcfdfd">
        {{-- Form Ubah Indikator --}}
-       <form method="POST" action="{{ route('instrumen.indikator.update', $i) }}" class="fm" style="margin-bottom:10px">
+       <form method="POST" action="{{ route('instrumen.indikator.update', $i) }}" class="fm ajax-instrumen-form" data-entity="indikator" data-id="{{ $i->id }}" style="margin-bottom:10px">
         @csrf @method('PATCH')
         <div style="width:100px">
          <label for="ik{{ $i->id }}">Kode</label>
@@ -303,7 +309,7 @@
         @forelse ($kriteriaList as $k)
          @php $kriteriaBerbobot = $k->bobot !== null && (float) $k->bobot > 0; @endphp
          <div style="margin-bottom:12px;padding:12px;border:1px solid {{ $kriteriaBerbobot ? 'var(--line)' : 'var(--bad)' }};border-radius:6px;background:{{ $kriteriaBerbobot ? '#fcfcfc' : '#fff5f5' }}">
-          <form method="POST" action="{{ route('instrumen.kriteria.update', $k) }}">
+          <form method="POST" action="{{ route('instrumen.kriteria.update', $k) }}" class="ajax-instrumen-form" data-entity="kriteria" data-id="{{ $k->id }}">
            @csrf @method('PATCH')
 
            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
@@ -492,10 +498,147 @@
 </div>
 
 <script>
+const CSRF_TOKEN = @json(csrf_token());
+const BATCH_URL  = @json(route('instrumen.paket.batch', [$kerangka, $paket]));
+
 function toggleAllDetails(open) {
   document.querySelectorAll('details.indikator-detail').forEach(d => {
     d.open = open;
   });
+}
+
+function tampilkanPesan(ok, pesan, errors = []) {
+  const box = document.getElementById('live-feedback');
+  if (!box) return;
+
+  box.hidden = false;
+  box.style.background = ok ? '#e6f4f1' : '#fff5f5';
+  box.style.color = ok ? '#0f6b66' : 'var(--bad)';
+  box.style.border = ok ? '1px solid #0f6b66' : '1px solid var(--bad)';
+
+  let html = `<b>${ok ? '✓ Berhasil:' : '⚠️ Gagal:'}</b> ${escapeHtml(pesan)}`;
+  if (Array.isArray(errors) && errors.length > 0) {
+    html += '<ul style="margin:6px 0 0;padding-left:20px;font-size:.85rem">';
+    errors.forEach(err => {
+      html += `<li>${escapeHtml(err)}</li>`;
+    });
+    html += '</ul>';
+  }
+  html += ' <button type="button" onclick="this.parentElement.hidden=true" style="float:right;background:none;border:none;cursor:pointer;font-weight:700;color:inherit">✕</button>';
+  box.innerHTML = html;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str ?? '');
+  return div.innerHTML;
+}
+
+function perbaruiStatusKelayakan(statusSyarat) {
+  if (!statusSyarat) return;
+  const card = document.getElementById('status-kelayakan-card');
+  if (!card) return;
+
+  const ok = !!statusSyarat.memenuhi_syarat;
+  card.style.borderLeftColor = ok ? '#0f6b66' : 'var(--bad)';
+
+  const badge = card.querySelector('.chip');
+  if (badge) {
+    badge.className = ok ? 'chip' : 'chip b';
+    badge.style.background = ok ? '#e6f4f1' : '';
+    badge.style.color = ok ? '#0f6b66' : '';
+    badge.textContent = ok ? '✓ Memenuhi Syarat' : '⚠️ Tidak Memenuhi Syarat';
+  }
+}
+
+// Intercept form ubah satuan agar error langsung muncul tanpa refresh
+document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const oldText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+
+    try {
+      const fd = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': CSRF_TOKEN,
+        },
+        body: fd,
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        tampilkanPesan(true, data.message || 'Perubahan disimpan.');
+        perbaruiStatusKelayakan(data.statusSyarat);
+      } else {
+        const errs = data.errors ? (Array.isArray(data.errors) ? data.errors : Object.values(data.errors).flat()) : [];
+        tampilkanPesan(false, data.message || 'Terjadi kesalahan validasi.', errs);
+      }
+    } catch (err) {
+      tampilkanPesan(false, 'Gagal menghubungi server: ' + err.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = oldText; }
+    }
+  });
+});
+
+// Simpan semua perubahan sekaligus (Domain, Aspek, Indikator, Kriteria)
+async function simpanSemuaPerubahan(btn) {
+  const payload = { domains: {}, aspeks: {}, indikators: {}, kriterias: {} };
+
+  document.querySelectorAll('form.ajax-instrumen-form').forEach(form => {
+    const entity = form.dataset.entity;
+    const id = form.dataset.id;
+    if (!entity || !id) return;
+
+    const item = {};
+    new FormData(form).forEach((val, key) => {
+      if (key !== '_token' && key !== '_method') {
+        item[key] = val;
+      }
+    });
+
+    if (entity === 'domain') payload.domains[id] = item;
+    if (entity === 'aspek') payload.aspeks[id] = item;
+    if (entity === 'indikator') payload.indikators[id] = item;
+    if (entity === 'kriteria') payload.kriterias[id] = item;
+  });
+
+  const oldText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan Semua...'; }
+
+  try {
+    const res = await fetch(BATCH_URL, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRF-TOKEN': CSRF_TOKEN,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      tampilkanPesan(true, data.message || 'Semua perubahan disetujui dan disimpan.');
+      perbaruiStatusKelayakan(data.statusSyarat);
+    } else {
+      const errs = data.errors ? (Array.isArray(data.errors) ? data.errors : Object.values(data.errors).flat()) : [];
+      tampilkanPesan(false, data.message || 'Perubahan ditolak karena belum memenuhi syarat.', errs);
+      perbaruiStatusKelayakan(data.statusSyarat);
+    }
+  } catch (err) {
+    tampilkanPesan(false, 'Gagal menghubungi server: ' + err.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+  }
 }
 </script>
 

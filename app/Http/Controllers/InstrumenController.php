@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Aspek;
+use App\Models\AuditLog;
 use App\Models\Domain;
 use App\Models\Indikator;
 use App\Models\JawabanKriteria;
@@ -10,8 +11,10 @@ use App\Models\Kerangka;
 use App\Models\Kriteria;
 use App\Models\PaketInstrumen;
 use App\Services\Instrumen;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /** Formulir dinamis: Admin mengelola domain, aspek, indikator, dan kriteria tiap kerangka. */
@@ -99,7 +102,7 @@ class InstrumenController extends Controller
         return back()->with('ok', 'Domain ditambahkan.');
     }
 
-    public function domainUpdate(Request $r, Domain $domain): RedirectResponse
+    public function domainUpdate(Request $r, Domain $domain): RedirectResponse|JsonResponse
     {
         $data = $r->validate([
             'kode'  => ['nullable', 'string', 'max:10'],
@@ -119,7 +122,7 @@ class InstrumenController extends Controller
 
         if ($totalBaru > 100.001) {
             $sisa = max(0, round(100 - $totalLain, 2));
-            return back()->withInput()->with('galat', "Total bobot domain tidak boleh melebihi 100%! Perubahan bobot menjadi {$data['bobot']}% menyebabkan total menjadi " . round($totalBaru, 2) . "%. Maksimal bobot yang diizinkan adalah {$sisa}%.");
+            return $this->respon($r, false, "Total bobot domain tidak boleh melebihi 100%! Perubahan bobot menjadi {$data['bobot']}% menyebabkan total menjadi " . round($totalBaru, 2) . "%. Maksimal bobot yang diizinkan adalah {$sisa}%.", [], 422);
         }
 
         if (! empty($data['kode'])) {
@@ -135,7 +138,7 @@ class InstrumenController extends Controller
                     ->exists();
 
                 if ($duplikat) {
-                    return back()->with('galat', "Domain dengan kode '{$kodeBaru}' sudah ada pada paket ini.");
+                    return $this->respon($r, false, "Domain dengan kode '{$kodeBaru}' sudah ada pada paket ini.", [], 422);
                 }
                 $domain->kode = $kodeBaru;
             }
@@ -147,7 +150,9 @@ class InstrumenController extends Controller
 
         $this->refreshPaketAtauKerangka($domain->paket_instrumen_id, $domain->kerangka);
 
-        return back()->with('ok', "Domain {$domain->kode} diperbarui.");
+        return $this->respon($r, true, "Domain {$domain->kode} diperbarui.", [
+            'statusSyarat' => $domain->paket_instrumen_id ? Instrumen::cekSyaratBobot(PaketInstrumen::find($domain->paket_instrumen_id)) : null,
+        ]);
     }
 
     public function domainDestroy(Domain $domain): RedirectResponse
@@ -220,7 +225,7 @@ class InstrumenController extends Controller
         return back()->with('ok', 'Aspek ditambahkan.');
     }
 
-    public function aspekUpdate(Request $r, Aspek $aspek): RedirectResponse
+    public function aspekUpdate(Request $r, Aspek $aspek): RedirectResponse|JsonResponse
     {
         $data = $r->validate([
             'kode'  => ['nullable', 'string', 'max:20'],
@@ -239,14 +244,14 @@ class InstrumenController extends Controller
 
         if ($totalBaru > $maxAspek + 0.001) {
             $sisa = max(0, round($maxAspek - $totalLain, 4));
-            return back()->withInput()->with('galat', "Total bobot aspek dalam Domain {$domain->kode} tidak boleh melebihi bobot domain ({$maxAspek}%)! Perubahan bobot menjadi {$data['bobot']}% menyebabkan total menjadi " . round($totalBaru, 2) . "%. Maksimal bobot aspek adalah {$sisa}%.");
+            return $this->respon($r, false, "Total bobot aspek dalam Domain {$domain->kode} tidak boleh melebihi bobot domain ({$maxAspek}%)! Perubahan bobot menjadi {$data['bobot']}% menyebabkan total menjadi " . round($totalBaru, 2) . "%. Maksimal bobot aspek adalah {$sisa}%.", [], 422);
         }
 
         if (! empty($data['kode'])) {
             $kodeBaru = strtoupper(trim($data['kode']));
             if ($kodeBaru !== $aspek->kode) {
                 if ($aspek->domain->aspeks()->where('kode', $kodeBaru)->where('id', '!=', $aspek->id)->exists()) {
-                    return back()->with('galat', "Kode aspek {$kodeBaru} sudah ada pada domain ini.");
+                    return $this->respon($r, false, "Kode aspek {$kodeBaru} sudah ada pada domain ini.", [], 422);
                 }
                 $aspek->kode = $kodeBaru;
             }
@@ -258,7 +263,9 @@ class InstrumenController extends Controller
 
         $this->refreshPaket($aspek->domain->paket_instrumen_id, $aspek->domain->kerangka);
 
-        return back()->with('ok', "Aspek {$aspek->kode} diperbarui.");
+        return $this->respon($r, true, "Aspek {$aspek->kode} diperbarui.", [
+            'statusSyarat' => $aspek->domain->paket_instrumen_id ? Instrumen::cekSyaratBobot(PaketInstrumen::find($aspek->domain->paket_instrumen_id)) : null,
+        ]);
     }
 
     public function aspekDestroy(Aspek $aspek): RedirectResponse
@@ -354,7 +361,7 @@ class InstrumenController extends Controller
         return back()->with('ok', "Indikator {$indikator->kode} ditambahkan.");
     }
 
-    public function indikatorUpdate(Request $r, Indikator $indikator): RedirectResponse
+    public function indikatorUpdate(Request $r, Indikator $indikator): RedirectResponse|JsonResponse
     {
         $data = $r->validate([
             'kode'  => ['nullable', 'string', 'max:20'],
@@ -373,7 +380,7 @@ class InstrumenController extends Controller
 
         if ($totalBaru > $maxIndikator + 0.001) {
             $sisa = max(0, round($maxIndikator - $totalLain, 4));
-            return back()->withInput()->with('galat', "Total bobot indikator dalam Aspek {$aspek->kode} tidak boleh melebihi bobot aspek ({$maxIndikator})! Perubahan bobot menjadi {$data['bobot']} menyebabkan total menjadi " . round($totalBaru, 2) . ". Maksimal bobot indikator adalah {$sisa}.");
+            return $this->respon($r, false, "Total bobot indikator dalam Aspek {$aspek->kode} tidak boleh melebihi bobot aspek ({$maxIndikator})! Perubahan bobot menjadi {$data['bobot']} menyebabkan total menjadi " . round($totalBaru, 2) . ". Maksimal bobot indikator adalah {$sisa}.", [], 422);
         }
 
         $paketId = $indikator->aspek->domain->paket_instrumen_id;
@@ -386,7 +393,7 @@ class InstrumenController extends Controller
                     ->exists();
 
                 if ($duplikat) {
-                    return back()->with('galat', "Kode indikator {$kodeBaru} sudah ada pada paket ini.");
+                    return $this->respon($r, false, "Kode indikator {$kodeBaru} sudah ada pada paket ini.", [], 422);
                 }
                 $indikator->kode = $kodeBaru;
             }
@@ -399,7 +406,9 @@ class InstrumenController extends Controller
         $kerangka = $indikator->aspek->domain->kerangka;
         $this->refreshPaket($paketId, $kerangka);
 
-        return back()->with('ok', "Indikator {$indikator->kode} diperbarui.");
+        return $this->respon($r, true, "Indikator {$indikator->kode} diperbarui.", [
+            'statusSyarat' => $paketId ? Instrumen::cekSyaratBobot(PaketInstrumen::find($paketId)) : null,
+        ]);
     }
 
     public function indikatorDestroy(Indikator $indikator): RedirectResponse
@@ -468,7 +477,7 @@ class InstrumenController extends Controller
         return back()->with('ok', 'Kriteria berhasil ditambahkan.');
     }
 
-    public function kriteriaUpdate(Request $r, Kriteria $kriteria): RedirectResponse
+    public function kriteriaUpdate(Request $r, Kriteria $kriteria): RedirectResponse|JsonResponse
     {
         $isLevel = $kriteria->indikator->aspek->domain->kerangka->jenis_nilai === 'level';
 
@@ -496,7 +505,7 @@ class InstrumenController extends Controller
 
             if ($maxKriteria > 0 && $totalBaru > $maxKriteria + 0.001) {
                 $sisa = max(0, round($maxKriteria - $totalLain, 4));
-                return back()->withInput()->with('galat', "Total bobot kriteria dalam Indikator {$indikator->kode} tidak boleh melebihi bobot indikator ({$maxKriteria})! Perubahan bobot menjadi {$bobotInput} menyebabkan total menjadi " . round($totalBaru, 2) . ". Maksimal bobot kriteria adalah {$sisa}.");
+                return $this->respon($r, false, "Total bobot kriteria dalam Indikator {$indikator->kode} tidak boleh melebihi bobot indikator ({$maxKriteria})! Perubahan bobot menjadi {$bobotInput} menyebabkan total menjadi " . round($totalBaru, 2) . ". Maksimal bobot kriteria adalah {$sisa}.", [], 422);
             }
         }
 
@@ -514,9 +523,12 @@ class InstrumenController extends Controller
             $indikator->saveQuietly();
         }
 
-        $this->refreshPaket($kriteria->indikator->aspek->domain->paket_instrumen_id, $kriteria->indikator->aspek->domain->kerangka);
+        $paketId = $kriteria->indikator->aspek->domain->paket_instrumen_id;
+        $this->refreshPaket($paketId, $kriteria->indikator->aspek->domain->kerangka);
 
-        return back()->with('ok', 'Kriteria berhasil diperbarui.');
+        return $this->respon($r, true, 'Kriteria berhasil diperbarui.', [
+            'statusSyarat' => $paketId ? Instrumen::cekSyaratBobot(PaketInstrumen::find($paketId)) : null,
+        ]);
     }
 
     public function kriteriaDestroy(Kriteria $kriteria): RedirectResponse
@@ -553,6 +565,161 @@ class InstrumenController extends Controller
         return back()->with('ok', 'Rumus bobot berhasil diterapkan: 100% dibagi domain, lalu dibagi aspek, lalu dibagi indikator, dan indikator dihitung dari bobot seluruh kriteria.');
     }
 
+    /**
+     * Simpan perubahan banyak instrumen sekaligus (Domain, Aspek, Indikator, Kriteria).
+     * Seluruh perubahan disetujui jika memenuhi syarat bobot dan keunikan kode;
+     * jika gagal, semua perubahan dibatalkan dan error dikembalikan tanpa refresh.
+     */
+    public function batchUpdate(Request $r, Kerangka $kerangka, PaketInstrumen $paket): RedirectResponse|JsonResponse
+    {
+        abort_unless($paket->kerangka_id === $kerangka->id, 404);
+
+        $data = $r->validate([
+            'domains'                 => ['nullable', 'array'],
+            'domains.*.kode'          => ['required', 'string', 'max:10'],
+            'domains.*.nama'          => ['required', 'string', 'max:255'],
+            'domains.*.bobot'         => ['required', 'numeric', 'between:0,100'],
+            'aspeks'                  => ['nullable', 'array'],
+            'aspeks.*.kode'           => ['required', 'string', 'max:20'],
+            'aspeks.*.nama'           => ['required', 'string', 'max:255'],
+            'aspeks.*.bobot'          => ['required', 'numeric', 'between:0,100'],
+            'indikators'              => ['nullable', 'array'],
+            'indikators.*.kode'       => ['required', 'string', 'max:20'],
+            'indikators.*.nama'       => ['required', 'string', 'max:1000'],
+            'indikators.*.bobot'      => ['required', 'numeric', 'gt:0', 'max:100'],
+            'kriterias'               => ['nullable', 'array'],
+            'kriterias.*.teks'        => ['required', 'string', 'max:2000'],
+            'kriterias.*.bobot'       => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'kriterias.*.bukti_dukung' => ['nullable', 'string', 'max:1000'],
+            'kriterias.*.berlaku_untuk' => ['nullable', 'in:semua,pusat,daerah'],
+        ]);
+
+        $isLevel = $kerangka->jenis_nilai === 'level';
+        $errors = [];
+
+        DB::beginTransaction();
+        try {
+            foreach ($data['domains'] ?? [] as $id => $row) {
+                $domain = Domain::where('paket_instrumen_id', $paket->id)->find($id);
+                if (! $domain) {
+                    continue;
+                }
+                $domain->kode  = strtoupper(trim($row['kode']));
+                $domain->nama  = trim($row['nama']);
+                $domain->bobot = $row['bobot'];
+                $domain->save();
+            }
+
+            foreach ($data['aspeks'] ?? [] as $id => $row) {
+                $aspek = Aspek::whereHas('domain', fn ($q) => $q->where('paket_instrumen_id', $paket->id))->find($id);
+                if (! $aspek) {
+                    continue;
+                }
+                $aspek->kode  = strtoupper(trim($row['kode']));
+                $aspek->nama  = trim($row['nama']);
+                $aspek->bobot = $row['bobot'];
+                $aspek->save();
+            }
+
+            foreach ($data['indikators'] ?? [] as $id => $row) {
+                $indikator = Indikator::whereHas('aspek.domain', fn ($q) => $q->where('paket_instrumen_id', $paket->id))->find($id);
+                if (! $indikator) {
+                    continue;
+                }
+                $indikator->kode  = strtoupper(trim($row['kode']));
+                $indikator->nama  = trim($row['nama']);
+                $indikator->bobot = $row['bobot'];
+                $indikator->save();
+            }
+
+            $affectedIndikatorIds = [];
+            foreach ($data['kriterias'] ?? [] as $id => $row) {
+                $kriteria = Kriteria::whereHas('indikator.aspek.domain', fn ($q) => $q->where('paket_instrumen_id', $paket->id))->find($id);
+                if (! $kriteria) {
+                    continue;
+                }
+                $kriteria->teks         = trim($row['teks']);
+                $kriteria->bobot        = $row['bobot'];
+                $kriteria->bukti_dukung = $row['bukti_dukung'] ?? null;
+                if (! $isLevel && ! empty($row['berlaku_untuk'])) {
+                    $kriteria->berlaku_untuk = $row['berlaku_untuk'];
+                }
+                $kriteria->save();
+                $affectedIndikatorIds[$kriteria->indikator_id] = true;
+            }
+
+            // Sinkronkan bobot indikator dari jumlah bobot kriteria jika kriteria diubah
+            foreach (array_keys($affectedIndikatorIds) as $indId) {
+                $ind = Indikator::with('kriterias')->find($indId);
+                if ($ind) {
+                    $totalKr = (float) $ind->kriterias->sum('bobot');
+                    if ($totalKr > 0) {
+                        $ind->bobot = $totalKr;
+                        $ind->saveQuietly();
+                    }
+                }
+            }
+
+            // Cek duplikat kode dalam cakupan paket
+            $paket->load('domains.aspeks.indikators.kriterias');
+            $domainKodes = [];
+            foreach ($paket->domains as $d) {
+                if (in_array($d->kode, $domainKodes, true)) {
+                    $errors[] = "Duplikat kode domain '{$d->kode}' dalam paket ini.";
+                }
+                $domainKodes[] = $d->kode;
+
+                $aspekKodes = [];
+                foreach ($d->aspeks as $a) {
+                    if (in_array($a->kode, $aspekKodes, true)) {
+                        $errors[] = "Duplikat kode aspek '{$a->kode}' pada Domain {$d->kode}.";
+                    }
+                    $aspekKodes[] = $a->kode;
+                }
+            }
+
+            $indKodes = Indikator::whereHas('aspek.domain', fn ($q) => $q->where('paket_instrumen_id', $paket->id))
+                ->pluck('kode')
+                ->map(fn ($k) => strtoupper($k))
+                ->all();
+            foreach (array_count_values($indKodes) as $kode => $jumlah) {
+                if ($jumlah > 1) {
+                    $errors[] = "Duplikat kode indikator '{$kode}' dalam paket ini.";
+                }
+            }
+
+            Instrumen::hitungUlangPaket($paket);
+            $cek = Instrumen::cekSyaratBobot($paket);
+
+            if (! empty($errors) || ! $cek['memenuhi_syarat']) {
+                DB::rollBack();
+                $semuaAlasan = array_merge($errors, $cek['alasan'] ?? []);
+                return $this->respon(
+                    $r,
+                    false,
+                    'Perubahan ditolak karena belum memenuhi syarat.',
+                    ['errors' => $semuaAlasan, 'statusSyarat' => $cek],
+                    422
+                );
+            }
+
+            $paket->hash = $paket->hitungHash();
+            $paket->save();
+            AuditLog::catat('paket_instrumen_diubah_massal', $paket);
+            DB::commit();
+
+            return $this->respon(
+                $r,
+                true,
+                'Semua perubahan instrumen disetujui dan disimpan karena memenuhi syarat.',
+                ['statusSyarat' => $cek]
+            );
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            return $this->respon($r, false, 'Gagal menyimpan perubahan: ' . $e->getMessage(), [], 422);
+        }
+    }
+
     public function periksaBobot(Kerangka $kerangka, PaketInstrumen $paket): RedirectResponse
     {
         abort_unless($paket->kerangka_id === $kerangka->id, 404);
@@ -569,6 +736,18 @@ class InstrumenController extends Controller
     // ──────────────────────────────────────────────
     // HELPER PRIVAT
     // ──────────────────────────────────────────────
+
+    private function respon(Request $r, bool $ok, string $pesan, array $extra = [], int $status = 200): RedirectResponse|JsonResponse
+    {
+        if ($r->expectsJson()) {
+            return response()->json(array_merge([
+                'ok'      => $ok,
+                'message' => $pesan,
+            ], $extra), $ok ? 200 : $status);
+        }
+
+        return back()->withInput()->with($ok ? 'ok' : 'galat', $pesan);
+    }
 
     /** Refresh bobot efektif + hash setelah perubahan di bawah paket. */
     private function refreshPaket(?int $paketId, ?Kerangka $kerangka): void
