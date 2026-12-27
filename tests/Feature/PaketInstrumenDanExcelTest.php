@@ -272,4 +272,73 @@ class PaketInstrumenDanExcelTest extends TestCase
         $response->assertSessionHas('galat');
         $this->assertTrue(str_contains(session('galat'), 'Kolom wajib tidak ditemukan'));
     }
+
+    public function test_hanya_satu_paket_aktif_per_kerangka(): void
+    {
+        $admin = User::whereHas('role', fn ($r) => $r->where('kode', 'super_admin'))->first();
+        $kerangka = Kerangka::where('kode', 'EPSS')->first();
+        $paketLama = PaketInstrumen::where('kerangka_id', $kerangka->id)->where('status', 'aktif')->firstOrFail();
+
+        $paketBaru = PaketInstrumen::create([
+            'kerangka_id' => $kerangka->id,
+            'tahun'       => 2032,
+            'nama'        => 'EPSS 2032 Baru',
+            'status'      => 'draft',
+            'sumber'      => 'kloning',
+        ]);
+        PaketInstrumenService::kloningDari($paketLama, $paketBaru);
+
+        $this->actingAs($admin)
+            ->patch(route('instrumen.paket.aktifkan', [$kerangka, $paketBaru]))
+            ->assertRedirect();
+
+        $this->assertEquals('draft', $paketLama->fresh()->status);
+        $this->assertEquals('aktif', $paketBaru->fresh()->status);
+    }
+
+    public function test_batch_update_instrumen_json_tanpa_refresh(): void
+    {
+        $admin = User::whereHas('role', fn ($r) => $r->where('kode', 'super_admin'))->first();
+        $kerangka = Kerangka::where('kode', 'EPSS')->first();
+        $paket = PaketInstrumen::where('kerangka_id', $kerangka->id)->firstOrFail();
+        $domains = $paket->domains()->with('aspeks')->get();
+        $this->assertGreaterThanOrEqual(2, $domains->count());
+
+        $d1 = $domains[0];
+        $d2 = $domains[1];
+
+        // Kirim total bobot > 100% -> harus ditolak dengan 422 JSON dan rollback
+        $gagal = $this->actingAs($admin)->patchJson(route('instrumen.paket.batch', [$kerangka, $paket]), [
+            'domains' => [
+                $d1->id => ['kode' => $d1->kode, 'nama' => $d1->nama, 'bobot' => 95],
+                $d2->id => ['kode' => $d2->kode, 'nama' => $d2->nama, 'bobot' => 50],
+            ],
+        ]);
+        $gagal->assertStatus(422)->assertJson(['ok' => false]);
+
+        // Kirim perubahan valid (total tetap 100% dan aspek menyesuaikan) -> harus 200 JSON
+        $domainPayload = [];
+        $aspekPayload  = [];
+        foreach ($domains as $idx => $d) {
+            $bobotBaru = $idx === 0 ? (float) $d->bobot + 1 : ($idx === 1 ? max(0, (float) $d->bobot - 1) : (float) $d->bobot);
+            $domainPayload[$d->id] = ['kode' => $d->kode, 'nama' => $d->nama, 'bobot' => $bobotBaru];
+            if ($d->aspeks->isNotEmpty()) {
+                $firstAspek = $d->aspeks->first();
+                $selisih = $bobotBaru - (float) $d->bobot;
+                foreach ($d->aspeks as $aIdx => $a) {
+                    $aspekPayload[$a->id] = [
+                        'kode'  => $a->kode,
+                        'nama'  => $a->nama,
+                        'bobot' => $aIdx === 0 ? max(0, (float) $firstAspek->bobot + $selisih) : (float) $a->bobot,
+                    ];
+                }
+            }
+        }
+
+        $sukses = $this->actingAs($admin)->patchJson(route('instrumen.paket.batch', [$kerangka, $paket]), [
+            'domains' => $domainPayload,
+            'aspeks'  => $aspekPayload,
+        ]);
+        $sukses->assertOk()->assertJson(['ok' => true]);
+    }
 }
