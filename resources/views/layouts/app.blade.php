@@ -10,8 +10,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 a{color:var(--pri)}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
-aside{background:linear-gradient(180deg,#0f4c5c,#16354e);color:#e6f0f3;padding:18px 14px;display:flex;flex-direction:column}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);height:100vh;overflow:hidden}
+aside{background:linear-gradient(180deg,#0f4c5c,#16354e);color:#e6f0f3;padding:18px 14px;display:flex;flex-direction:column;height:100vh;overflow-y:auto;overscroll-behavior:contain}
 .brand{display:flex;gap:12px;align-items:center;padding:4px 8px 20px}
 .logo{width:34px;height:34px;border-radius:9px;background:#3cc9b0;color:#0b3a35;font-weight:700;display:grid;place-items:center;font-size:.85rem}
 .brand b{font-size:1.15rem;display:block;line-height:1.1}.brand span{font-size:.72rem;opacity:.8}
@@ -22,7 +22,7 @@ nav .sep{font-size:.68rem;letter-spacing:.12em;opacity:.55;padding:12px 12px 4px
 .sbf{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.15);font-size:.75rem}
 .sbf b{display:block;font-size:.85rem}
 .sbf button{margin-top:10px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:7px;padding:8px 12px;cursor:pointer;font:inherit;width:100%}
-.main{min-width:0}
+.main{min-width:0;height:100vh;overflow-y:auto;overscroll-behavior:contain}
 .top{background:var(--card);border-bottom:1px solid var(--line);padding:16px 28px}
 .top h1{margin:0;font-size:1.5rem;line-height:1.25}
 .content{padding:22px 28px 32px;max-width:1400px}
@@ -54,7 +54,7 @@ textarea{width:100%;min-height:70px}
 .flash ul{margin:0;padding-left:18px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
-@media (max-width:900px){.app{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.top,.content{padding-left:14px;padding-right:14px}}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto;overflow:visible}aside,.main{height:auto;overflow-y:visible}.grid{grid-template-columns:1fr 1fr}.top,.content{padding-left:14px;padding-right:14px}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
